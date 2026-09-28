@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "package": "auditagent_toolkit",
+  "design": {
+    "language": "Python",
+    "dependencies": "standard-library-only",
+    "execution": "each module is independently executable",
+    "default_write_policy": "no writes inside audited repository",
+    "output": "standardized JSON"
+  },
+  "profiles": {
+    "rapid": [
+      "inventory",
+      "git_state",
+      "sensitive_data",
+      "write_surface",
+      "json_contracts",
+      "test_runner"
+    ],
+    "standard": [
+      "inventory",
+      "git_state",
+      "sensitive_data",
+      "write_surface",
+      "json_contracts",
+      "test_runner",
+      "readonly_immutability",
+      "output_boundary",
+      "determinism",
+      "result_coherence"
+    ],
+    "deep": [
+      "inventory",
+      "git_state",
+      "sensitive_data",
+      "write_surface",
+      "json_contracts",
+      "test_runner",
+      "readonly_immutability",
+      "output_boundary",
+      "symlink_policy",
+      "hidden_policy",
+      "exclusion_policy",
+      "size_limits",
+      "binary_handling",
+      "permission_handling",
+      "determinism",
+      "atomic_output",
+      "result_coherence"
+    ]
+  }
+}
