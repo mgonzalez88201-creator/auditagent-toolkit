@@ -46,7 +46,7 @@ AuditAgent Toolkit es un conjunto de **herramientas modulares** para auditar rep
 
 ```bash
 pip install auditagent-toolkit
-
+```
 ### Desde el repositorio (desarrollo)
 
 ```bash
