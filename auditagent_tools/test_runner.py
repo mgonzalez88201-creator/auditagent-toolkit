@@ -2,7 +2,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -27,9 +26,6 @@ def audit_test_runner(root: str | Path = ".", timeout_seconds: int = 180) -> dic
         commands.append([os.sys.executable, "-m", "py_compile", *[str(p) for p in python_files]])
     if (repo / "tests").exists():
         commands.append([os.sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-v"])
-    if shutil.which("pytest") and any(repo.glob("pytest.ini")) or (repo / "pyproject.toml").exists():
-        # No se ejecuta pytest por defecto si unittest ya está presente; evita duplicidad y efectos.
-        pass
     results = []
     with tempfile.TemporaryDirectory(prefix="auditagent-tests-") as temp:
         env = os.environ.copy()

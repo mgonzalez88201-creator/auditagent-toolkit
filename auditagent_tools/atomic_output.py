@@ -14,11 +14,13 @@ def audit_atomic_output(root: str | Path, import_target: str) -> dict:
     module_name, sep, function_name = import_target.partition(":")
     if not sep:
         raise ValueError("import_target debe usar formato paquete.modulo:funcion")
+    importlib.invalidate_caches()
     sys.path.insert(0, str(repo))
     findings, evidence, limitations = [], [], []
     try:
         function = getattr(importlib.import_module(module_name), function_name)
     except Exception as exc:
+        sys.path.pop(0)
         return {
             "schema_version": "1.0", "module": "atomic_output", "status": "NOT_RUN",
             "confidence": "high", "root": str(repo), "summary": {"imported": False},
@@ -26,6 +28,7 @@ def audit_atomic_output(root: str | Path, import_target: str) -> dict:
             "evidence": [], "limitations": [], "started_at": started,
             "finished_at": datetime.now(timezone.utc).isoformat(),
         }
+    sys.path.pop(0)
     with tempfile.TemporaryDirectory(prefix="auditagent-atomic-") as temp:
         t = Path(temp); destination = t / "result.json"
         try:

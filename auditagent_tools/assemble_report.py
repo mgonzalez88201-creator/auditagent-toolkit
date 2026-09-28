@@ -38,7 +38,10 @@ def assemble_audit_report(result_files: list[str | Path], title: str = "Informe 
     else:
         lines += ["No se registraron hallazgos.", ""]
     lines += ["## Limitaciones", ""]
-    lines += [f"- `{module}`: {limitation}" for module, limitation in limitations] or ["- Ninguna declarada."]
+    if limitations:
+        lines += [f"- `{module}`: {limitation}" for module, limitation in limitations]
+    else:
+        lines += ["- Ninguna declarada."]
     return "\n".join(lines) + "\n"
 
 if __name__ == "__main__":
