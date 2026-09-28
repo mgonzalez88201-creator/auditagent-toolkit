@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "auditagent-toolkit"
+version = "0.2.0"
+description = "Toolkit modular de auditoría técnica en Python (solo stdlib)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Mago", email = "271898130+mgonzalez88201-creator@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Mago", email = "271898130+mgonzalez88201-creator@users.noreply.github.com" }
+]
+keywords = [
+    "audit",
+    "security",
+    "static-analysis",
+    "devops",
+    "toolkit",
+    "stdlib",
+    "code-quality"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.0",
+    "twine>=5.0",
+    "coverage>=7.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/mgonzalez88201-creator/auditagent-toolkit"
+Repository = "https://github.com/mgonzalez88201-creator/auditagent-toolkit"
+Issues = "https://github.com/mgonzalez88201-creator/auditagent-toolkit/issues"
+Changelog = "https://github.com/mgonzalez88201-creator/auditagent-toolkit/blob/main/CHANGELOG.md"
+
+[project.scripts]
+auditagent = "auditagent_tools.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["auditagent_tools"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/auditagent_tools",
+    "/examples",
+    "/schemas",
+    "/LICENSE",
+    "/NOTICE",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/INDEX.md",
+    "/VALIDATION.md",
+    "/auditagent_manifest.json",
+    "/validate_toolkit.py"
+]
