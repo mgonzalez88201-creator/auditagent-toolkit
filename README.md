@@ -6,6 +6,18 @@
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-alpha-orange.svg)]()
 
+## Estado del proyecto: archivado
+
+Este proyecto **no se mantiene activamente**. Se publica tal cual (v0.2.0, alpha) como referencia técnica. Limitaciones conocidas, verificadas ejecutando el código:
+
+- **Los perfiles `standard` y `deep` no funcionan** sin argumentos manuales: `cli.py` no pasa a cada módulo los argumentos que exige (`--request`, `--command`, `--target` o los dos JSON de `result_coherence`). Solo `rapid` se ejecuta completo. Usa `auditagent run <módulo> ...` para ejecutar módulos sueltos.
+- **El paquete de PyPI 0.2.0 no incluye `auditagent_manifest.json`**, por lo que los perfiles no se encuentran tras `pip install`. Desde el repositorio sí funcionan los de `rapid`.
+- **`test_runner` solo compila** los archivos Python (`py_compile`). Un `PASS` significa "compila", no "las pruebas pasan", pese al campo `confidence`.
+- **Los módulos dinámicos** (`readonly_immutability`, `output_boundary`, `determinism`, `symlink_policy`, `hidden_policy`, `exclusion_policy`, `size_limits`, `binary_handling`, `permission_handling`) fueron diseñados para probar una herramienta concreta (`taller-observador`) y asumen su contrato de petición y salida JSON.
+- **Puntos ciegos conocidos:** `readonly_immutability` solo vigila un workspace temporal, no detecta escrituras en el repo auditado ni en otras rutas; `symlink_policy` depende de que la ruta aparezca en la salida; `atomic_output` solo detecta escritores que truncan el archivo antes de serializar; y `atomic_output` importa código del proyecto auditado en su propio proceso, así que no debe usarse contra código no confiable.
+- **Sin pruebas propias ni CI.**
+- No lo uses como única base de decisiones de seguridad.
+
 ## ¿Qué es?
 
 AuditAgent Toolkit es un conjunto de **herramientas modulares** para auditar repositorios de código. Cada módulo:
@@ -42,7 +54,7 @@ AuditAgent Toolkit es un conjunto de **herramientas modulares** para auditar rep
 
 ## Instalación
 
-### Desde PyPI (próximamente)
+### Desde PyPI (versión 0.2.0; ver limitaciones arriba)
 
 ```bash
 pip install auditagent-toolkit
