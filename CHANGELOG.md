@@ -6,7 +6,12 @@ y el proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
-### Planeado
+### Estado
+- Proyecto archivado. Se documentan en el README las limitaciones conocidas de la v0.2.0
+  (perfiles `standard`/`deep`, manifiesto ausente en el wheel, alcance de `test_runner`).
+- Sin cambios de código.
+
+### Planeado (no se realizará salvo que el proyecto se retome)
 - Tests unitarios de los 19 módulos.
 - Comparación con Bandit/Semgrep.
 - CI con GitHub Actions.
